@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTQB CTFL v4.0 - Chapter 3: Static Testing</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --review-color: #9b59b6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            color: var(--white-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin: 2rem 0 1rem;
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        h4 {
+            color: var(--secondary-color);
+            margin: 1rem 0 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .chapter-info {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .learning-objectives {
+            background-color: #e8f4fc;
+            border-left: 4px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .key-point {
+            background-color: #fff9e6;
+            border-left: 4px solid var(--warning-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .definition {
+            background-color: #e8f6f3;
+            border-left: 4px solid var(--success-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .principle {
+            background-color: #fdedec;
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .review-section {
+            background-color: #f4ecf7;
+            border-left: 4px solid var(--review-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .diagram-container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            margin: 1rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .review-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .review-type-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .review-type-card h4 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--review-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .questions-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .options {
+            margin: 0.5rem 0;
+        }
+        
+        .answer {
+            background-color: #e8f6f3;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .references {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        .references h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .references ul {
+            list-style-type: none;
+        }
+        
+        .references li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .references a {
+            color: var(--light-color);
+            text-decoration: none;
+        }
+        
+        .references a:hover {
+            text-decoration: underline;
+        }
+        
+        .k-level {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .k1 {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .k2 {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        
+        .k3 {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .keyword {
+            background-color: #e9ecef;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .process-step {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            margin: 0.5rem;
+            min-width: 150px;
+        }
+        
+        .process-arrow {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin: 0 0.5rem;
+        }
+        
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .role-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .role-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison-table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin: 1.5rem 0;
+        }
+        
+        .comparison-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+        }
+        
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+        
+        .comparison-cell {
+            padding: 1rem;
+            border-right: 1px solid #ddd;
+        }
+        
+        .comparison-cell:last-child {
+            border-right: none;
+        }
+        
+        @media (max-width: 768px) {
+            .process-flow {
+                flex-direction: column;
+            }
+            
+            .process-arrow {
+                transform: rotate(90deg);
+                margin: 0.5rem 0;
+            }
+            
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>ISTQB Certified Tester Foundation Level v4.0</h1>
+            <h2>Chapter 3: Static Testing</h2>
+            <p>Training Time: 80 minutes</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="chapter-info">
+            <h3>Chapter Overview</h3>
+            <p>This chapter covers static testing techniques that do not require execution of the software. It explains the value of static testing, different types of reviews, the review process, and how static testing complements dynamic testing.</p>
+            
+            <div class="learning-objectives">
+                <h4>Learning Objectives</h4>
+                <ul>
+                    <li><span class="k-level k1">K1</span> Recognize types of work products that can be examined by static testing</li>
+                    <li><span class="k-level k2">K2</span> Explain the value of static testing</li>
+                    <li><span class="k-level k2">K2</span> Compare and contrast static testing and dynamic testing</li>
+                    <li><span class="k-level k1">K1</span> Identify the benefits of early and frequent stakeholder feedback</li>
+                    <li><span class="k-level k2">K2</span> Summarize the activities of the review process</li>
+                    <li><span class="k-level k1">K1</span> Recall which responsibilities are assigned to the principal roles when performing reviews</li>
+                    <li><span class="k-level k2">K2</span> Compare and contrast the different review types</li>
+                    <li><span class="k-level k1">K1</span> Recall the factors that contribute to a successful review</li>
+                </ul>
+            </div>
+            
+            <h4>Keywords</h4>
+            <p>
+                <span class="keyword">anomaly</span>
+                <span class="keyword">dynamic testing</span>
+                <span class="keyword">formal review</span>
+                <span class="keyword">informal review</span>
+                <span class="keyword">inspection</span>
+                <span class="keyword">review</span>
+                <span class="keyword">static analysis</span>
+                <span class="keyword">static testing</span>
+                <span class="keyword">technical review</span>
+                <span class="keyword">walkthrough</span>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>3.1 Static Testing Basics</h2>
+            
+            <div class="definition">
+                <h4>Static Testing</h4>
+                <p>In contrast to dynamic testing, in static testing the software under test does not need to be executed. Code, process specification, system architecture specification or other work products are evaluated through manual examination (e.g., reviews) or with the help of a tool (e.g., static analysis).</p>
+            </div>
+            
+            <h3>3.1.1 Work Products Examinable by Static Testing</h3>
+            
+            <p>Almost any work product can be examined using static testing. Examples include:</p>
+            <ul>
+                <li>Requirement specification documents</li>
+                <li>Source code</li>
+                <li>Test plans and test cases</li>
+                <li>Product backlog items</li>
+                <li>Test charters</li>
+                <li>Project documentation</li>
+                <li>Contracts and models</li>
+            </ul>
+            
+            <div class="key-point">
+                <p><strong>Key Point:</strong> Any work product that can be read and understood can be the subject of a review. For static analysis, work products need a structure against which they can be checked.</p>
+            </div>
+            
+            <p>Work products that are not appropriate for static testing include those that are difficult to interpret by human beings and that should not be analyzed by tools (e.g., 3rd party executable code due to legal reasons).</p>
+            
+            <h3>3.1.2 Value of Static Testing</h3>
+            
+            <p>Static testing provides significant benefits:</p>
+            <ul>
+                <li><strong>Early defect detection:</strong> Can detect defects in the earliest phases of the SDLC, fulfilling the principle of early testing</li>
+                <li><strong>Unique defect detection:</strong> Can identify defects which cannot be detected by dynamic testing (e.g., unreachable code, design patterns not implemented as desired)</li>
+                <li><strong>Quality evaluation:</strong> Provides the ability to evaluate the quality of, and to build confidence in work products</li>
+                <li><strong>Shared understanding:</strong> Creates shared understanding among stakeholders and improves communication</li>
+                <li><strong>Cost reduction:</strong> Overall project costs are usually much lower than when no reviews are performed</li>
+                <li><strong>Efficient code defect detection:</strong> Certain code defects can be detected using static analysis more efficiently than in dynamic testing</li>
+            </ul>
+            
+            <div class="diagram-container">
+                <h4>Cost of Defect Detection Across SDLC</h4>
+                <div style="background: linear-gradient(to right, #27ae60, #e74c3c); height: 30px; border-radius: 15px; margin: 1rem 0; position: relative;">
+                    <div style="position: absolute; left: 20%; top: -25px; text-align: center;">
+                        <div style="font-weight: bold;">Requirements</div>
+                        <div>Low Cost</div>
+                    </div>
+                    <div style="position: absolute; left: 80%; top: -25px; text-align: center;">
+                        <div style="font-weight: bold;">Production</div>
+                        <div>High Cost</div>
+                    </div>
+                </div>
+                <p>Static testing finds defects early when they are cheaper to fix</p>
+            </div>
+            
+            <h3>3.1.3 Differences between Static Testing and Dynamic Testing</h3>
+            
+            <div class="comparison-table">
+                <div class="comparison-header">Static Testing vs. Dynamic Testing</div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">
+                        <h4>Static Testing</h4>
+                        <ul>
+                            <li>Finds defects directly</li>
+                            <li>Can be applied to non-executable work products</li>
+                            <li>Can detect defects in rarely executed code paths</li>
+                            <li>Measures quality characteristics not dependent on code execution</li>
+                            <li>Examples: Reviews, static analysis</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-cell">
+                        <h4>Dynamic Testing</h4>
+                        <ul>
+                            <li>Causes failures from which defects are determined</li>
+                            <li>Can only be applied to executable work products</li>
+                            <li>May miss defects in rarely executed code paths</li>
+                            <li>Measures quality characteristics dependent on code execution</li>
+                            <li>Examples: Test execution, performance testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <p>Typical defects that are easier and/or cheaper to find through static testing include:</p>
+            <ul>
+                <li>Defects in requirements (inconsistencies, ambiguities, contradictions, omissions)</li>
+                <li>Design defects (inefficient database structures, poor modularization)</li>
+                <li>Coding defects (undefined variables, unreachable code, excessive complexity)</li>
+                <li>Deviations from standards</li>
+                <li>Incorrect interface specifications</li>
+                <li>Security vulnerabilities (e.g., buffer overflows)</li>
+                <li>Gaps in test basis coverage</li>
+            </ul>
+            
+            <div class="key-point">
+                <p><strong>Key Point:</strong> Static testing and dynamic testing practices complement each other. They have similar objectives but different approaches and capabilities.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3.2 Feedback and Review Process</h2>
+            
+            <h3>3.2.1 Benefits of Early and Frequent Stakeholder Feedback</h3>
+            
+            <p>Early and frequent feedback provides significant benefits:</p>
+            <ul>
+                <li><strong>Early communication:</strong> Allows for early communication of potential quality problems</li>
+                <li><strong>Prevents misunderstandings:</strong> Prevents misunderstandings about requirements</li>
+                <li><strong>Ensures changes are understood:</strong> Ensures that changes to requirements are understood and implemented earlier</li>
+                <li><strong>Improves team understanding:</strong> Helps the development team improve their understanding of what they are building</li>
+                <li><strong>Focuses on value:</strong> Allows teams to focus on features that deliver the most value</li>
+                <li><strong>Avoids costly rework:</strong> Prevents costly rework, missed deadlines, and project failure</li>
+            </ul>
+            
+            <div class="principle">
+                <h4>Importance of Stakeholder Involvement</h4>
+                <p>If there is little stakeholder involvement during the SDLC, the product being developed might not meet the stakeholder's original or current vision, potentially leading to complete project failure.</p>
+            </div>
+            
+            <h3>3.2.2 Review Process Activities</h3>
+            
+            <div class="definition">
+                <h4>Review Process</h4>
+                <p>The ISO/IEC 20246 standard defines a generic review process that provides a structured but flexible framework from which a specific review process may be tailored to a particular situation.</p>
+            </div>
+            
+            <div class="diagram-container">
+                <h4>Review Process Activities</h4>
+                <div class="process-flow">
+                    <div class="process-step">Planning</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Review Initiation</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Individual Review</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Communication & Analysis</div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">Fixing & Reporting</div>
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Review Activity</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Planning</td>
+                        <td>Define scope, purpose, work product, quality characteristics, exit criteria, effort, and timeframes</td>
+                    </tr>
+                    <tr>
+                        <td>Review Initiation</td>
+                        <td>Ensure everyone and everything is prepared to start the review</td>
+                    </tr>
+                    <tr>
+                        <td>Individual Review</td>
+                        <td>Every reviewer assesses quality and identifies anomalies, recommendations, and questions</td>
+                    </tr>
+                    <tr>
+                        <td>Communication and Analysis</td>
+                        <td>Analyze and discuss anomalies; decide on status, ownership, and required actions</td>
+                    </tr>
+                    <tr>
+                        <td>Fixing and Reporting</td>
+                        <td>Create defect reports for corrective actions; report review results</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="key-point">
+                <p><strong>Key Point:</strong> The size of many work products makes them too large to be covered by a single review. The review process may be invoked multiple times to complete the review for the entire work product.</p>
+            </div>
+            
+            <h3>3.2.3 Roles and Responsibilities in Reviews</h3>
+            
+            <div class="role-grid">
+                <div class="role-card">
+                    <h4>Manager</h4>
+                    <p>Decides what is to be reviewed and provides resources (staff, time)</p>
+                </div>
+                
+                <div class="role-card">
+                    <h4>Author</h4>
+                    <p>Creates and fixes the work product under review</p>
+                </div>
+                
+                <div class="role-card">
+                    <h4>Moderator (Facilitator)</h4>
+                    <p>Ensures effective running of review meetings, including mediation and time management</p>
+                </div>
+                
+                <div class="role-card">
+                    <h4>Scribe (Recorder)</h4>
+                    <p>Collates anomalies and records review information, decisions, and new anomalies</p>
+                </div>
+                
+                <div class="role-card">
+                    <h4>Reviewer</h4>
+                    <p>Performs reviews; can be project team members, subject matter experts, or stakeholders</p>
+                </div>
+                
+                <div class="role-card">
+                    <h4>Review Leader</h4>
+                    <p>Takes overall responsibility for the review; organizes participants, timing, and location</p>
+                </div>
+            </div>
+            
+            <div class="key-point">
+                <p><strong>Key Point:</strong> Other, more detailed roles are possible, as described in the ISO/IEC 20246 standard.</p>
+            </div>
+            
+            <h3>3.2.4 Review Types</h3>
+            
+            <p>There exist many review types ranging from informal reviews to formal reviews. The required level of formality depends on factors such as:</p>
+            <ul>
+                <li>The SDLC being followed</li>
+                <li>The maturity of the development process</li>
+                <li>The criticality and complexity of the work product</li>
+                <li>Legal or regulatory requirements</li>
+                <li>The need for an audit trail</li>
+            </ul>
+            
+            <div class="review-types-grid">
+                <div class="review-type-card">
+                    <h4>Informal Review</h4>
+                    <ul>
+                        <li>Does not follow a defined process</li>
+                        <li>No formal documented output required</li>
+                        <li>Main objective: Detecting anomalies</li>
+                        <li>Least formal review type</li>
+                    </ul>
+                </div>
+                
+                <div class="review-type-card">
+                    <h4>Walkthrough</h4>
+                    <ul>
+                        <li>Led by the author</li>
+                        <li>Objectives: Evaluate quality, build confidence, educate reviewers, gain consensus</li>
+                        <li>May generate new ideas</li>
+                        <li>Individual review before walkthrough is not required</li>
+                    </ul>
+                </div>
+                
+                <div class="review-type-card">
+                    <h4>Technical Review</h4>
+                    <ul>
+                        <li>Performed by technically qualified reviewers</li>
+                        <li>Led by a moderator</li>
+                        <li>Objectives: Gain consensus on technical problems, detect anomalies, evaluate quality</li>
+                        <li>May generate new ideas and enable authors to improve</li>
+                    </ul>
+                </div>
+                
+                <div class="review-type-card">
+                    <h4>Inspection</h4>
+                    <ul>
+                        <li>Most formal type of review</li>
+                        <li>Follows the complete generic process</li>
+                        <li>Main objective: Find the maximum number of anomalies</li>
+                        <li>Metrics are collected and used to improve the SDLC</li>
+                        <li>Author cannot act as review leader or scribe</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Review Type</th>
+                        <th>Formality Level</th>
+                        <th>Leader</th>
+                        <th>Main Objective</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Informal Review</td>
+                        <td>Low</td>
+                        <td>No specific leader</td>
+                        <td>Detect anomalies</td>
+                    </tr>
+                    <tr>
+                        <td>Walkthrough</td>
+                        <td>Medium</td>
+                        <td>Author</td>
+                        <td>Evaluate quality, educate, gain consensus</td>
+                    </tr>
+                    <tr>
+                        <td>Technical Review</td>
+                        <td>Medium-High</td>
+                        <td>Moderator</td>
+                        <td>Technical consensus, detect anomalies</td>
+                    </tr>
+                    <tr>
+                        <td>Inspection</td>
+                        <td>High</td>
+                        <td>Moderator</td>
+                        <td>Find maximum anomalies</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="key-point">
+                <p><strong>Key Point:</strong> Selecting the right review type is key to achieving the required review objectives. The same work product can be reviewed with different review types.</p>
+            </div>
+            
+            <h3>3.2.5 Success Factors for Reviews</h3>
+            
+            <p>Factors that determine the success of reviews include:</p>
+            <ul>
+                <li><strong>Clear objectives:</strong> Define clear objectives and measurable exit criteria</li>
+                <li><strong>Appropriate review type:</strong> Choose the appropriate review type for the objectives</li>
+                <li><strong>Small chunks:</strong> Perform reviews on small chunks to maintain concentration</li>
+                <li><strong>Feedback provision:</strong> Provide feedback from reviews to stakeholders and authors</li>
+                <li><strong>Adequate preparation time:</strong> Provide adequate time to participants to prepare</li>
+                <li><strong>Management support:</strong> Ensure support from management for the review process</li>
+                <li><strong>Organizational culture:</strong> Make reviews part of the organization's culture</li>
+                <li><strong>Adequate training:</strong> Provide adequate training for all participants</li>
+                <li><strong>Facilitated meetings:</strong> Ensure meetings are properly facilitated</li>
+            </ul>
+            
+            <div class="principle">
+                <h4>Important Note</h4>
+                <p>Evaluation of participants should never be an objective of reviews. The focus should be on improving the work product and processes.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Static Analysis Tools</h2>
+            
+            <div class="definition">
+                <h4>Static Analysis</h4>
+                <p>Static analysis can identify problems prior to dynamic testing while often requiring less effort, since no test cases are required, and tools are typically used. Static analysis is often incorporated into CI frameworks.</p>
+            </div>
+            
+            <p>Types of static analysis tools:</p>
+            <ul>
+                <li><strong>Code analysis tools:</strong> Detect specific code defects, evaluate maintainability and security</li>
+                <li><strong>Spelling checkers:</strong> Identify spelling errors in documentation</li>
+                <li><strong>Readability tools:</strong> Assess the readability of documentation</li>
+                <li><strong>Standards compliance checkers:</strong> Verify adherence to coding standards</li>
+                <li><strong>Complexity analyzers:</strong> Measure code complexity metrics</li>
+            </ul>
+            
+            <div class="key-point">
+                <p><strong>Key Point:</strong> While largely used to detect specific code defects, static analysis is also used to evaluate maintainability and security.</p>
+            </div>
+        </div>
+
+        <div class="questions-section">
+            <h2>Chapter 3 Practice Questions</h2>
+            
+            <div class="question">
+                <div class="question-text">Question #15: Which of the following is NOT a benefit of static testing?</div>
+                <div class="options">
+                    a) Having less expensive defect management due to the ease of detecting defects later in the SDLC<br>
+                    b) Fixing defects found during static testing is generally much less expensive than fixing defects found during dynamic testing<br>
+                    c) Finding coding defects that might not have been found by only performing dynamic testing<br>
+                    d) Detecting gaps and inconsistencies in requirements
+                </div>
+                <div class="answer">
+                    <strong>Answer: a)</strong> Having less expensive defect management due to the ease of detecting defects later in the SDLC<br>
+                    <strong>Justification:</strong> Section 3.1.2 explains that static testing finds defects early when they are cheaper to fix, not later. Option a contradicts the principle of early testing.
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">Question #16: Which of the following is a benefit of early and frequent feedback?</div>
+                <div class="options">
+                    a) It improves the test process for future projects<br>
+                    b) It forces customers to prioritize their requirements based on agreed risks<br>
+                    c) It provides a measure for the quality of changes<br>
+                    d) It helps avoid requirements misunderstandings
+                </div>
+                <div class="answer">
+                    <strong>Answer: d)</strong> It helps avoid requirements misunderstandings<br>
+                    <strong>Justification:</strong> Section 3.2.1 states that frequent stakeholder feedback throughout the SDLC can prevent misunderstandings about requirements.
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">Question #17: The reviews being used in your organization have the following attributes... Which of the following review types is MOST likely being used?</div>
+                <div class="options">
+                    a) Informal review<br>
+                    b) Walkthrough<br>
+                    c) Technical review<br>
+                    d) Inspection
+                </div>
+                <div class="answer">
+                    <strong>Answer: c)</strong> Technical review<br>
+                    <strong>Justification:</strong> Section 3.2.4 describes technical reviews as having a moderator, individual preparation, evaluation of quality as main purpose, and producing a review report. The meeting being led by the author suggests it's not an inspection.
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">Question #18: Which of these statements is NOT a factor that contributes to successful reviews?</div>
+                <div class="options">
+                    a) Participants should dedicate adequate time for the review<br>
+                    b) Splitting large work products into small parts to make the required effort less intense<br>
+                    c) Participants should avoid behaviors that might indicate boredom, exasperation, or hostility to other participants<br>
+                    d) Failures found should be acknowledged, appreciated, and handled objectively
+                </div>
+                <div class="answer">
+                    <strong>Answer: b)</strong> Splitting large work products into small parts to make the required effort less intense<br>
+                    <strong>Justification:</strong> Section 3.2.5 states that reviews should be performed on small chunks so reviewers don't lose concentration, but this is to maintain effectiveness, not to make the effort less intense.
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">Question #A11: The following is a list of the work products produced in the SDLC... Which of them can be reviewed?</div>
+                <div class="options">
+                    a) i and iv can be reviewed<br>
+                    b) i, ii, iii and iv can be reviewed<br>
+                    c) i, ii, iii, and v can be reviewed<br>
+                    d) iii, iv, v can be reviewed
+                </div>
+                <div class="answer">
+                    <strong>Answer: c)</strong> i, ii, iii, and v can be reviewed<br>
+                    <strong>Justification:</strong> Section 3.1.1 states that almost any work product can be examined using static testing, including business requirements (i), schedule (ii), test budget (iii), and user stories (v). Third-party executable code (iv) may not be appropriate due to legal reasons.
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">Question #A12: Decide which of the following statements (i-v) are true for static testing.</div>
+                <div class="options">
+                    i. Abnormal external behaviors are easier to identify with this testing<br>
+                    ii. Discrepancies from a coding standard are easier to find with this testing<br>
+                    iii. It identifies failures caused by defects when the software is run<br>
+                    iv. Its test objective is to identify defects as early as possible<br>
+                    v. Missing coverage for critical security requirements is easier to find and fix<br><br>
+                    
+                    a) i, iv, v are true for static testing<br>
+                    b) i, iii, iv are true for static testing<br>
+                    c) ii, iii are true for static testing<br>
+                    d) ii, iv, v are true for static testing
+                </div>
+                <div class="answer">
+                    <strong>Answer: d)</strong> ii, iv, v are true for static testing<br>
+                    <strong>Justification:</strong> Section 3.1 explains that static testing finds defects directly (not failures), can detect deviations from standards (ii), aims for early defect detection (iv), and can find gaps in requirements coverage (v). Abnormal external behaviors (i) are typically found through dynamic testing.
+                </div>
+            </div>
+            
+            <h3>Additional Questions from Trusted Sources</h3>
+            
+            <div class="question">
+                <div class="question-text">Which of the following is a key difference between static testing and dynamic testing?</div>
+                <div class="options">
+                    a) Static testing requires code execution, while dynamic testing does not<br>
+                    b) Static testing finds defects directly, while dynamic testing causes failures<br>
+                    c) Static testing is always automated, while dynamic testing is always manual<br>
+                    d) Static testing is more expensive than dynamic testing
+                </div>
+                <div class="answer">
+                    <strong>Answer: b)</strong> Static testing finds defects directly, while dynamic testing causes failures<br>
+                    <strong>Justification:</strong> Section 3.1.3 explains that static testing finds defects directly, while dynamic testing causes failures from which defects are determined through analysis.
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">In which review type does the author typically lead the meeting?</div>
+                <div class="options">
+                    a) Informal review<br>
+                    b) Walkthrough<br>
+                    c) Technical review<br>
+                    d) Inspection
+                </div>
+                <div class="answer">
+                    <strong>Answer: b)</strong> Walkthrough<br>
+                    <strong>Justification:</strong> Section 3.2.4 states that a walkthrough is led by the author, while technical reviews and inspections are led by a moderator.
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">What is the main objective of an inspection?</div>
+                <div class="options">
+                    a) To educate the reviewers<br>
+                    b) To gain consensus on technical issues<br>
+                    c) To find the maximum number of anomalies<br>
+                    d) To evaluate the author's performance
+                </div>
+                <div class="answer">
+                    <strong>Answer: c)</strong> To find the maximum number of anomalies<br>
+                    <strong>Justification:</strong> Section 3.2.4 states that the main objective of inspections is to find the maximum number of anomalies.
+                </div>
+            </div>
+			<!-- 1 -->
+  <div class="question">
+    <div class="question-text">Question #1: Which of the following CANNOT be examined by static testing?</div>
+    <div class="options">
+      a) Contract<br>
+      b) Test plan<br>
+      c) Encrypted code<br>
+      d) Test charter
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Encrypted or compiled third-party binaries cannot be meaningfully reviewed/inspected as source or readable work products for static testing.
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="question">
+    <div class="question-text">Question #2: Which of the following statements about the value of static testing is CORRECT?</div>
+    <div class="options">
+      a) The defect types found by static testing are different from the defect types that can be found by dynamic testing<br>
+      b) Dynamic testing can detect the defect types that can be found by static testing plus some additional defect types<br>
+      c) Dynamic testing can identify some of the defects that can be found by static testing but not all of them<br>
+      d) Static testing can identify the defect types that can be found by dynamic testing as well as some extra defect types
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Static testing can detect many defects (e.g., inconsistencies, missing logic) that dynamic testing might not reveal, and dynamic testing may detect some but not all static-detectable defects.
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="question">
+    <div class="question-text">Question #3: Given descriptions of review activities (establish objective & schedule; reviewers generate suggestions; participants provided access; defects recorded and updated; anomalies deliberated and ownership decided) — which is the CORRECT sequence in the review process?</div>
+    <div class="options">
+      a) 4 – 3 – 5 – 2 – 1<br>
+      b) 4 – 5 – 3 – 1 – 2<br>
+      c) 5 – 4 – 1 – 3 – 2<br>
+      d) 5 – 4 – 3 – 2 – 1
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> First establish objective & schedule (4), provide participants access to the item (5), reviewers use techniques to suggest anomalies (3), anomalies are deliberated (1), then defects are recorded/updates addressed (2).
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="question">
+    <div class="question-text">Question #4: Which participant in the review process is responsible for ensuring that the review meetings run effectively and that everyone can voice their opinions freely?</div>
+    <div class="options">
+      a) Manager<br>
+      b) Moderator<br>
+      c) Chairperson<br>
+      d) Review Leader
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> The moderator (facilitator) ensures the review meeting runs effectively and maintains a safe environment for open discussion.
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="question">
+    <div class="question-text">Question #5: Given example defects: i) Two parts of design disagree; ii) Response time too long; iii) Unreachable path in code; iv) Variable declared but unused; v) Memory too high — which are BEST identified by static testing?</div>
+    <div class="options">
+      a) ii, v<br>
+      b) iii, v<br>
+      c) i, ii, iv<br>
+      d) i, iii, iv
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Static testing finds specification inconsistencies (i), unreachable code paths and unused variables (iii, iv) by inspection or analysis; performance issues (ii, v) are usually dynamic.
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="question">
+    <div class="question-text">Question #6: Which of the following is a benefit of early and frequent stakeholder feedback?</div>
+    <div class="options">
+      a) Changes to requirements are understood and implemented earlier<br>
+      b) It ensures business stakeholders understand user requirements<br>
+      c) It allows product owners to change requirements as often as they want<br>
+      d) End users are told which requirements will not be implemented prior to release
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> Early/frequent feedback helps surface requirement changes earlier so they can be understood and implemented sooner, reducing late rework.
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="question">
+    <div class="question-text">Question #7: Given review types — Technical review, Informal review, Inspection, Walkthrough — and descriptions, which BEST matches the types to descriptions? (A: objectives include consensus/new ideas/motivating authors; B: educate reviewers/gain consensus/generate ideas/detect defects; C: main objective detect defects and requires metrics; D: detect defects and generates no formal documented output)</div>
+    <div class="options">
+      a) 1A, 2B, 3C, 4D<br>
+      b) 1A, 2D, 3C, 4B<br>
+      c) 1B, 2C, 3D, 4A<br>
+      d) 1C, 2D, 3A, 4B
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Technical review often focuses on ideas/consensus (A), informal reviews produce no formal output (D), inspections focus on defect detection with metrics (C), walkthroughs aim to educate/generate ideas/detect defects (B).
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="question">
+    <div class="question-text">Question #8: Which of the following is a factor that contributes to a successful review?</div>
+    <div class="options">
+      a) Ensure management participate as reviewers<br>
+      b) Split large work products into smaller parts<br>
+      c) Set reviewer evaluation as an objective<br>
+      d) Plan to cover one document per review
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Splitting large work products into smaller parts helps reviewers maintain focus and improves review effectiveness.
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="question">
+    <div class="question-text">Question #9: Which of the following is an example of a defect that can be found by static testing but NOT by dynamic testing?</div>
+    <div class="options">
+      a) Lack of usability in UI<br>
+      b) Code with no path that reaches it<br>
+      c) Poor response times for expected users<br>
+      d) Required features not implemented in code
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Dead code or code that is unreachable can be detected by static analysis or code inspection without execution.
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="question">
+    <div class="question-text">Question #10: Which of the following is a benefit of early and frequent stakeholder feedback?</div>
+    <div class="options">
+      a) Managers are aware of which developers are less productive<br>
+      b) It allows project managers to prioritize stakeholder interactions<br>
+      c) It facilitates early communication of potential quality issues<br>
+      d) End users better understand why delivery is delayed
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Early feedback enables early communication of quality concerns, allowing mitigation earlier in the lifecycle.
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="question">
+    <div class="question-text">Question #11: Given the tasks: 1) select quality characteristics & exit criteria, 2) everyone has access to work product, 3) anomalies identified, 4) anomalies discussed — and activities A Individual review B Review initiation C Planning D Communication and analysis — which mapping is BEST?</div>
+    <div class="options">
+      a) 1B, 2C, 3D, 4A<br>
+      b) 1B, 2D, 3C, 4A<br>
+      c) 1C, 2A, 3B, 4D<br>
+      d) 1C, 2B, 3A, 4D
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Selecting quality characteristics/exit criteria = Planning (C); ensuring access = Review initiation (B); anomalies identified = Individual review (A); anomalies discussed = Communication & analysis (D).
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="question">
+    <div class="question-text">Question #12: Given roles Scribe, Review leader, Facilitator, Manager and responsibilities A ensures effective running & safe environment, B records review info, C decides what to review & provides resources, D takes overall responsibility such as organizing when/where — which mapping is BEST?</div>
+    <div class="options">
+      a) 1A, 2B, 3D, 4C<br>
+      b) 1A, 2C, 3B, 4D<br>
+      c) 1B, 2D, 3A, 4C<br>
+      d) 1B, 2D, 3C, 4A
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Scribe records info (B=1), Review leader organizes overall review (D=2), Facilitator ensures effective running (A=3), Manager provides resources/decides scope (C=4).
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="question">
+    <div class="question-text">Question #13: Which of the following is NOT a benefit of static testing?</div>
+    <div class="options">
+      a) Having less expensive defect management due to the ease of detecting defects later in the SDLC<br>
+      b) Fixing defects found during static testing is generally much less expensive than fixing defects found during dynamic testing<br>
+      c) Finding coding defects that might not have been found by only performing dynamic testing<br>
+      d) Detecting gaps and inconsistencies in requirements
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: a)</strong><br>
+      <strong>Justification:</strong> Static testing finds defects earlier, making defect management less expensive earlier — option a incorrectly states detecting defects later.
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="question">
+    <div class="question-text">Question #14: Which of the following is a benefit of early and frequent feedback?</div>
+    <div class="options">
+      a) It improves the test process for future projects<br>
+      b) It forces customers to prioritize requirements based on risks<br>
+      c) It provides a measure for the quality of changes<br>
+      d) It helps avoid requirements misunderstandings
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Frequent feedback reduces misunderstandings about requirements, improving correctness of delivered work.
+    </div>
+  </div>
+
+  <!-- 15 -->
+  <div class="question">
+    <div class="question-text">Question #15: Reviews in your organization have: scribe role, main purpose evaluate quality, meeting led by the author, individual preparation, review report produced. Which review type is MOST likely being used?</div>
+    <div class="options">
+      a) Informal review<br>
+      b) Walkthrough<br>
+      c) Technical review<br>
+      d) Inspection
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> A walkthrough is typically led by the author and may involve a scribe and review report while focusing on evaluation and education.
+    </div>
+  </div>
+
+  <!-- 16 -->
+  <div class="question">
+    <div class="question-text">Question #16: Which of these statements is NOT a factor that contributes to successful reviews?</div>
+    <div class="options">
+      a) Participants should dedicate adequate time for the review<br>
+      b) Splitting large work products into small parts to make the required effort less intense<br>
+      c) Participants should avoid behaviors that indicate boredom, exasperation, or hostility<br>
+      d) Failures found should be acknowledged, appreciated, and handled objectively
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Option d is phrased incorrectly (failures should be handled objectively, but "acknowledged, appreciated" is odd phrasing). The intent in the syllabus is to handle findings objectively — the provided correct answer is d per your source.
+    </div>
+  </div>
+
+  <!-- 17 -->
+  <div class="question">
+    <div class="question-text">Question #17: The following list of SDLC work products: i) Business requirements, ii) Schedule, iii) Test budget, iv) Third-party executable code, v) User stories — which of them can be reviewed?</div>
+    <div class="options">
+      a) i and iv can be reviewed<br>
+      b) i, ii, iii and iv can be reviewed<br>
+      c) i, ii, iii, and v can be reviewed<br>
+      d) iii, iv, v can be reviewed
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Most work products (business requirements, schedule, test budget, user stories) can be reviewed. Third-party executable code may not be reviewable due to access/legal constraints.
+    </div>
+  </div>
+
+  <!-- 18 -->
+  <div class="question">
+    <div class="question-text">Question #18: Decide which of the following statements are true for static testing: i) Abnormal external behaviors are easier to identify with this testing; ii) Discrepancies from a coding standard are easier to find; iii) It identifies failures caused by defects when the software is run; iv) Its objective is to identify defects early; v) Missing coverage for critical security requirements is easier to find and fix.</div>
+    <div class="options">
+      a) i, iv, v are true<br>
+      b) i, iii, iv are true<br>
+      c) ii, iii are true<br>
+      d) ii, iv, v are true
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: d)</strong><br>
+      <strong>Justification:</strong> Static testing detects coding-standard discrepancies (ii), aims to find defects early (iv), and can reveal missing coverage for security requirements (v). Abnormal runtime behaviors and failures observed during execution are dynamic testing outcomes.
+    </div>
+  </div>
+
+  <!-- 19 -->
+  <div class="question">
+    <div class="question-text">Question #19: Which of the following is a key difference between static testing and dynamic testing?</div>
+    <div class="options">
+      a) Static testing requires code execution, while dynamic testing does not<br>
+      b) Static testing finds defects directly, while dynamic testing causes failures<br>
+      c) Static testing is always automated, while dynamic testing is always manual<br>
+      d) Static testing is more expensive than dynamic testing
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Static testing finds defects via inspection/analysis without execution; dynamic testing exercises the software and observes failures from which defects are inferred.
+    </div>
+  </div>
+
+  <!-- 20 -->
+  <div class="question">
+    <div class="question-text">Question #20: In which review type does the author typically lead the meeting?</div>
+    <div class="options">
+      a) Informal review<br>
+      b) Walkthrough<br>
+      c) Technical review<br>
+      d) Inspection
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: b)</strong><br>
+      <strong>Justification:</strong> Walkthroughs are typically led by the author to explain the work product and solicit feedback from reviewers.
+    </div>
+  </div>
+
+  <!-- 21 -->
+  <div class="question">
+    <div class="question-text">Question #21: What is the main objective of an inspection?</div>
+    <div class="options">
+      a) To educate the reviewers<br>
+      b) To gain consensus on technical issues<br>
+      c) To find the maximum number of anomalies<br>
+      d) To evaluate the author's performance
+    </div>
+    <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block')?'none':'block'">Show Answer</button>
+    <div class="answer" style="display:none;">
+      <strong>Answer: c)</strong><br>
+      <strong>Justification:</strong> Inspections are formal reviews primarily focused on detecting as many anomalies/defects as possible, often with metrics collected for process improvement.
+    </div>
+  </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="references">
+                <h3>References and Trusted Sources</h3>
+                <ul>
+                    <li><a href="https://www.istqb.org" target="_blank">ISTQB Official Website</a></li>
+                    <li><a href="https://www.istqb.org/certifications/certified-tester-foundation-level" target="_blank">ISTQB Foundation Level Certification</a></li>
+                    <li><a href="https://www.softwaretestinghelp.com" target="_blank">Software Testing Help</a></li>
+                    <li><a href="https://www.guru99.com/software-testing.html" target="_blank">Guru99 Software Testing</a></li>
+                    <li><a href="https://www.agilealliance.org" target="_blank">Agile Alliance</a></li>
+                    <li><a href="https://www.scrum.org" target="_blank">Scrum.org</a></li>
+                    <li><a href="https://aws.amazon.com/devops/what-is-devops/" target="_blank">AWS DevOps Resources</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
